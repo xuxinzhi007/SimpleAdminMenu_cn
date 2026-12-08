@@ -349,5 +349,14 @@
   "IGUI_SimpleAdminMenu_Log_ButtonCreated": "管理按钮已创建",
   "IGUI_SimpleAdminMenu_Log_Hotkey": "打开热键已触发",
   "IGUI_SimpleAdminMenu_Log_PlayerReady": "玩家加载事件已触发",
-  "IGUI_SimpleAdminMenu_Log_Loaded": "Build 42 模组 v1.7.6 已加载。"
+  "IGUI_SimpleAdminMenu_Log_Loaded": "Build 42 模组 v1.7.6 已加载。",
+  "IGUI_SimpleAdminMenu_Label_StatusChips": "状态芯片",
+  "IGUI_SimpleAdminMenu_Label_VehiclePick": "选择载具型号",
+  "IGUI_SimpleAdminMenu_Label_ObjectPick": "选择地图物件",
+  "IGUI_SimpleAdminMenu_Section_ControlPreview": "控件预览",
+  "IGUI_SimpleAdminMenu_Button_PreviewPrimary": "一键整备（主按钮）",
+  "IGUI_SimpleAdminMenu_Button_PreviewSecondary": "修理（次按钮）",
+  "IGUI_SimpleAdminMenu_Button_PreviewArmed": "自动维持（就绪）",
+  "IGUI_SimpleAdminMenu_Settings_DangerTitle": "危险操作",
+  "IGUI_SimpleAdminMenu_Settings_DangerHint": "清空收藏不可恢复，请确认后再执行。"
 }

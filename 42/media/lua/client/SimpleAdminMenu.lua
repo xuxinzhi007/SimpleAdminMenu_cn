@@ -22,32 +22,36 @@ SimpleAdminMenu.modeState = SimpleAdminMenu.modeState or {}
 
 local DATA_KEY = "SimpleAdminMenuData"
 
--- Charcoal + brass: readable in-game, not generic purple UI.
+-- Military terminal: gunmetal panels + amber brass + LED status accents.
 local COLOR = {
-    panelBg = { r = 0.09, g = 0.095, b = 0.10, a = 0.97 },
-    panelBorder = { r = 0.62, g = 0.52, b = 0.30, a = 0.92 },
-    header = { r = 0.93, g = 0.78, b = 0.38, a = 1 },
-    muted = { r = 0.68, g = 0.66, b = 0.60, a = 1 },
-    white = { r = 0.96, g = 0.95, b = 0.92, a = 1 },
-    tabBar = { r = 0.07, g = 0.075, b = 0.08, a = 0.95 },
-    tabIdle = { r = 0.15, g = 0.145, b = 0.13, a = 1 },
-    tabActive = { r = 0.30, g = 0.24, b = 0.12, a = 1 },
-    tabHover = { r = 0.24, g = 0.20, b = 0.12, a = 1 },
-    card = { r = 0.13, g = 0.125, b = 0.11, a = 0.88 },
-    cardBorder = { r = 0.42, g = 0.36, b = 0.22, a = 0.70 },
-    btn = { r = 0.17, g = 0.165, b = 0.15, a = 1 },
-    btnBorder = { r = 0.48, g = 0.42, b = 0.28, a = 1 },
-    btnHover = { r = 0.24, g = 0.22, b = 0.16, a = 1 },
-    on = { r = 0.14, g = 0.32, b = 0.18, a = 1 },
-    onBorder = { r = 0.45, g = 0.78, b = 0.48, a = 1 },
-    danger = { r = 0.34, g = 0.13, b = 0.12, a = 1 },
-    dangerBorder = { r = 0.82, g = 0.40, b = 0.32, a = 1 },
-    dangerHover = { r = 0.42, g = 0.18, b = 0.15, a = 1 },
-    accent = { r = 0.30, g = 0.24, b = 0.11, a = 1 },
-    accentBorder = { r = 0.86, g = 0.68, b = 0.30, a = 1 },
-    accentHover = { r = 0.38, g = 0.30, b = 0.14, a = 1 },
-    statusOk = { r = 0.45, g = 0.78, b = 0.48, a = 1 },
-    statusWarn = { r = 0.90, g = 0.55, b = 0.30, a = 1 },
+    panelBg = { r = 0.08, g = 0.082, b = 0.088, a = 0.98 },
+    panelBorder = { r = 0.72, g = 0.58, b = 0.28, a = 0.95 },
+    panelBorderDim = { r = 0.42, g = 0.34, b = 0.18, a = 0.85 },
+    header = { r = 0.95, g = 0.80, b = 0.36, a = 1 },
+    muted = { r = 0.62, g = 0.60, b = 0.54, a = 1 },
+    white = { r = 0.94, g = 0.93, b = 0.90, a = 1 },
+    tabBar = { r = 0.06, g = 0.062, b = 0.065, a = 0.97 },
+    tabIdle = { r = 0.12, g = 0.118, b = 0.11, a = 1 },
+    tabActive = { r = 0.22, g = 0.18, b = 0.10, a = 1 },
+    tabHover = { r = 0.18, g = 0.16, b = 0.10, a = 1 },
+    card = { r = 0.11, g = 0.108, b = 0.10, a = 0.92 },
+    cardBorder = { r = 0.48, g = 0.40, b = 0.24, a = 0.78 },
+    btn = { r = 0.14, g = 0.138, b = 0.13, a = 1 },
+    btnBorder = { r = 0.55, g = 0.46, b = 0.26, a = 1 },
+    btnHover = { r = 0.20, g = 0.19, b = 0.15, a = 1 },
+    on = { r = 0.08, g = 0.14, b = 0.10, a = 1 },
+    onBorder = { r = 0.35, g = 0.82, b = 0.42, a = 1 },
+    danger = { r = 0.28, g = 0.10, b = 0.10, a = 1 },
+    dangerBorder = { r = 0.90, g = 0.32, b = 0.26, a = 1 },
+    dangerHover = { r = 0.38, g = 0.14, b = 0.12, a = 1 },
+    accent = { r = 0.78, g = 0.58, b = 0.14, a = 1 },
+    accentBorder = { r = 0.92, g = 0.72, b = 0.22, a = 1 },
+    accentHover = { r = 0.88, g = 0.68, b = 0.20, a = 1 },
+    accentText = { r = 0.08, g = 0.07, b = 0.06, a = 1 },
+    statusOk = { r = 0.30, g = 0.92, b = 0.38, a = 1 },
+    statusWarn = { r = 0.95, g = 0.62, b = 0.18, a = 1 },
+    statusOff = { r = 0.35, g = 0.34, b = 0.32, a = 1 },
+    divider = { r = 0.38, g = 0.34, b = 0.22, a = 0.55 },
 }
 
 -- F2–F6 are vanilla time controls. F6 is Fast Forward x3 (40x). Do not bind those.
@@ -299,12 +303,26 @@ local function styleByKind(btn, kind)
         styleButton(btn, COLOR.danger, COLOR.dangerBorder, COLOR.dangerHover)
     elseif kind == "accent" then
         styleButton(btn, COLOR.accent, COLOR.accentBorder, COLOR.accentHover)
+    elseif kind == "segment" then
+        styleButton(btn, COLOR.btn, COLOR.btnBorder, COLOR.btnHover)
+    elseif kind == "segmentOn" then
+        styleButton(btn, COLOR.accent, COLOR.accentBorder, COLOR.accentHover)
     elseif kind == "tab" then
         styleButton(btn, COLOR.tabIdle, COLOR.btnBorder, COLOR.tabHover)
     else
         styleButton(btn, COLOR.btn, COLOR.btnBorder, COLOR.btnHover)
     end
     if btn then btn._samKind = kind or "normal" end
+end
+
+local function styleSegmentButton(btn, selected)
+    if selected then styleByKind(btn, "segmentOn") else styleByKind(btn, "segment") end
+end
+
+local function themeVanillaInput(widget)
+    if not widget then return end
+    if widget.backgroundColor then widget.backgroundColor = copyColor(COLOR.card, 0.96) end
+    if widget.borderColor then widget.borderColor = copyColor(COLOR.accentBorder, 0.82) end
 end
 
 local function getModData()
@@ -725,12 +743,11 @@ end
 local function syncAutoHealButton(btn)
     if not btn then return end
     local on = SimpleAdminMenu.autoHeal and true or false
+    btn:setTitle(on and text("Button_AutoHealOn") or text("Button_AutoHealOff"))
     if on then
-        btn:setTitle(text("Button_AutoHealOn"))
         styleButton(btn, COLOR.on, COLOR.onBorder, COLOR.on)
     else
-        btn:setTitle(text("Button_AutoHealOff"))
-        styleByKind(btn, "accent")
+        styleByKind(btn, "normal")
     end
 end
 
@@ -1570,7 +1587,7 @@ local function buttonScreenPos()
     local core = getCore()
     local sw = core and core:getScreenWidth() or 1280
     local sh = core and core:getScreenHeight() or 720
-    local bw, bh = 120, 40
+    local bw, bh = 108, 36
     local pos = s.buttonPos or "bottomLeft"
     if pos == "midLeft" then return 16, math.floor(sh * 0.45), bw, bh end
     if pos == "bottomRight" then return sw - bw - 16, sh - bh - 80, bw, bh end
@@ -1616,7 +1633,10 @@ function SimpleAdminMenu:new(x, y, w, h)
     o.toggleButtons = {}
     o.tabButtons = {}
     o.tabPages = {}
+    o.tabCards = {}
+    o.segmentGroups = {}
     o.statTick = 0
+    o._statusChips = {}
     return o
 end
 
@@ -1666,6 +1686,48 @@ function SimpleAdminMenu:addToggleBtn(t, x, y, w, h, getter, setter)
     end)
     table.insert(self.toggleButtons, { btn = b, getter = getter, setter = setter, key = key, label = t })
     return b
+end
+
+function SimpleAdminMenu:registerTabCard(tab, x, y, w, h)
+    self.tabCards = self.tabCards or {}
+    self.tabCards[tab] = self.tabCards[tab] or {}
+    table.insert(self.tabCards[tab], { x = x, y = y, w = w, h = h })
+end
+
+--- Segmented control row: options = { {label, value}, ... }
+function SimpleAdminMenu:addSegmentRow(page, x, y, w, h, options, isSelected, onPick)
+    self.segmentGroups = self.segmentGroups or {}
+    local group = { buttons = {}, options = options, isSelected = isSelected, onPick = onPick }
+    local n = #options
+    local gap = 2
+    local segW = math.floor((w - gap * (n - 1)) / n)
+    for i, opt in ipairs(options) do
+        local bx = x + (i - 1) * (segW + gap)
+        local sw = (i == n) and (w - (segW + gap) * (n - 1)) or segW
+        local lbl = opt.label or tostring(opt.value)
+        local val = opt.value
+        local btn = self:addBtn(lbl, bx, y, sw, h, function()
+            if onPick then onPick(val) end
+            self:refreshSegmentGroups()
+        end, "segment")
+        btn._samSegment = group
+        self:track(page, btn)
+        table.insert(group.buttons, btn)
+    end
+    table.insert(self.segmentGroups, group)
+    return group
+end
+
+function SimpleAdminMenu:refreshSegmentGroups()
+    if not self.segmentGroups then return end
+    for _, group in ipairs(self.segmentGroups) do
+        local selFn = group.isSelected
+        for i, btn in ipairs(group.buttons) do
+            local opt = group.options[i]
+            local on = selFn and opt and selFn(opt.value) or false
+            styleSegmentButton(btn, on)
+        end
+    end
 end
 
 function SimpleAdminMenu:getSearchText()
@@ -1781,12 +1843,12 @@ function SimpleAdminMenu:drawItemListItem(y, item, alt)
     local selected = list.selected == item.index
 
     if selected then
-        list:drawRect(0, y, w, h - 1, 0.62, COLOR.tabActive.r, COLOR.tabActive.g, COLOR.tabActive.b)
-        list:drawRect(0, y, 3, h - 1, 1, COLOR.accentBorder.r, COLOR.accentBorder.g, COLOR.accentBorder.b)
+        list:drawRect(0, y, w, h - 1, 0.55, COLOR.tabActive.r, COLOR.tabActive.g, COLOR.tabActive.b)
+        list:drawRect(0, y, 4, h - 1, 1, COLOR.accentBorder.r, COLOR.accentBorder.g, COLOR.accentBorder.b)
     elseif alt then
-        list:drawRect(0, y, w, h - 1, 0.22, COLOR.card.r, COLOR.card.g, COLOR.card.b)
+        list:drawRect(0, y, w, h - 1, 0.18, COLOR.card.r, COLOR.card.g, COLOR.card.b)
     end
-    list:drawRectBorder(0, y, w, h, 0.40, COLOR.cardBorder.r, COLOR.cardBorder.g, COLOR.cardBorder.b)
+    list:drawRect(0, y + h - 1, w, 1, 0.65, COLOR.divider.r, COLOR.divider.g, COLOR.divider.b)
 
     local tex = nil
     if entry and entry[2] then tex = getItemTexture(entry[2]) end
@@ -1868,6 +1930,57 @@ function SimpleAdminMenu:onWaypointListClick()
     self:updateLabels()
 end
 
+function SimpleAdminMenu:drawWaypointListItem(y, item, alt)
+    local list = self
+    local h = list.itemheight or 36
+    local w = list:getWidth()
+    local selected = list.selected == item.index
+
+    if selected then
+        list:drawRect(0, y, w, h - 1, 0.55, COLOR.tabActive.r, COLOR.tabActive.g, COLOR.tabActive.b)
+        list:drawRect(0, y, 4, h - 1, 1, COLOR.accentBorder.r, COLOR.accentBorder.g, COLOR.accentBorder.b)
+    elseif alt then
+        list:drawRect(0, y, w, h - 1, 0.18, COLOR.card.r, COLOR.card.g, COLOR.card.b)
+    end
+    list:drawRect(0, y + h - 1, w, 1, 0.65, COLOR.divider.r, COLOR.divider.g, COLOR.divider.b)
+
+    local font = list.font or UIFont.Medium
+    local maxW = w - 16
+    if list.vscroll and list.vscroll:getIsVisible() then maxW = maxW - 14 end
+    local rowText = tostring(item.text or "")
+    local draw = fitTextWidth(rowText, maxW, font)
+    if selected then
+        list:drawText(draw, 10, y + math.floor((h - 16) / 2), COLOR.header.r, COLOR.header.g, COLOR.header.b, 1, font)
+    else
+        list:drawText(draw, 10, y + math.floor((h - 16) / 2), COLOR.white.r, COLOR.white.g, COLOR.white.b, 1, font)
+    end
+    return y + h
+end
+
+function SimpleAdminMenu:drawStatusChips(x, y, maxW)
+    local chips = self._statusChips or self:buildStatusChips()
+    if #chips == 0 then return y end
+    local tm = getTextManager and getTextManager() or nil
+    local font = UIFont.Small
+    local cx, cy, rowH = x, y, 22
+    local pad = 6
+    for _, label in ipairs(chips) do
+        local tw = tm and tm:MeasureStringX(font, label) or (#label * 7)
+        local chipW = tw + 22
+        if cx + chipW > x + maxW then
+            cx = x
+            cy = cy + rowH + 4
+            rowH = rowH + 26
+        end
+        self:drawRect(cx, cy, chipW, 20, 0.92, COLOR.btn.r, COLOR.btn.g, COLOR.btn.b)
+        self:drawRectBorder(cx, cy, chipW, 20, 0.85, COLOR.btnBorder.r, COLOR.btnBorder.g, COLOR.btnBorder.b)
+        self:drawRect(cx + 5, cy + 7, 6, 6, 1, COLOR.statusOk.r, COLOR.statusOk.g, COLOR.statusOk.b)
+        self:drawText(label, cx + 14, cy + 3, COLOR.white.r, COLOR.white.g, COLOR.white.b, 1, font)
+        cx = cx + chipW + pad
+    end
+    return cy + 26
+end
+
 function SimpleAdminMenu:setTab(index)
     self.tabIndex = index
     SimpleAdminMenu.activeTab = index
@@ -1890,6 +2003,7 @@ function SimpleAdminMenu:setTab(index)
     end
     if index == 4 then self:populateWaypointList() end
     if index == 6 then self:refreshSettingsLabels() end
+    self:refreshSegmentGroups()
     self:updateLabels()
     self:refreshPlayerStats()
 end
@@ -1907,25 +2021,26 @@ function SimpleAdminMenu:refreshToggleStyles()
         else
             on = getToggle(entry.getter, entry.key or entry.setter)
         end
+        if entry.btn and entry.btn.setTitle then entry.btn:setTitle(entry.label) end
         if on then
             styleButton(entry.btn, COLOR.on, COLOR.onBorder, COLOR.on)
-            if entry.btn and entry.btn.setTitle then entry.btn:setTitle(entry.label .. text("Suffix_On")) end
         else
             styleByKind(entry.btn, entry.btn._samKind or "normal")
-            if entry.btn and entry.btn.setTitle then entry.btn:setTitle(entry.label .. text("Suffix_Off")) end
         end
     end
     syncAutoRepairButton(self.autoRepairBtn)
     syncAutoHealButton(self.autoHealBtn)
+    self:refreshStatusChips()
 end
 
-function SimpleAdminMenu:buildStatusText()
-    local parts = {}
-    if SimpleAdminMenu.autoHeal then table.insert(parts, text("Chip_AutoHeal")) end
-    if getToggle("isBuildCheat", "setBuildCheat") then table.insert(parts, text("Chip_Build")) end
-    if SimpleAdminMenu.keepVehicleRepaired then table.insert(parts, text("Chip_AutoRepair")) end
-    if #parts == 0 then return text("Status_NoModes") end
-    return text("Status_ActiveModes") .. table.concat(parts, " · ")
+function SimpleAdminMenu:buildStatusChips()
+    local chips = {}
+    if SimpleAdminMenu.autoHeal then table.insert(chips, text("Chip_AutoHeal")) end
+    if getToggle("isBuildCheat", "setBuildCheat") then table.insert(chips, text("Chip_Build")) end
+    if SimpleAdminMenu.keepVehicleRepaired then table.insert(chips, text("Chip_AutoRepair")) end
+    local boost = getModData().carryBoost
+    if boost then table.insert(chips, text("Chip_CarryBoost")) end
+    return chips
 end
 
 function SimpleAdminMenu:refreshPlayerStats()
@@ -1991,13 +2106,25 @@ end
 
 function SimpleAdminMenu:refreshSettingsLabels()
     local s = getSettings()
-    labelText(self.setHotkeyLabel, text("Settings_Hotkey") .. tostring(s.hotkey))
-    labelText(self.setButtonPosLabel, text("Settings_ButtonPos") .. text("Pos_" .. tostring(s.buttonPos)))
-    labelText(self.setScaleLabel, text("Settings_UiScale") .. text("Scale_" .. tostring(s.uiScale)))
-    labelText(self.setFastReadLabel, text("Settings_FastReading") .. fastReadLabel(s.fastReadingMult))
+    if self.setHotkeyLabel then labelText(self.setHotkeyLabel, text("Settings_Hotkey")) end
+    if self.setButtonPosLabel then labelText(self.setButtonPosLabel, text("Settings_ButtonPos")) end
+    if self.setScaleLabel then labelText(self.setScaleLabel, text("Settings_UiScale")) end
+    if self.setFastReadLabel then labelText(self.setFastReadLabel, text("Settings_FastReading")) end
     labelText(self.setFavCountLabel, text("Settings_FavoritesCount") .. tostring(#getFavorites()))
     if self.showButtonTick then
         self.showButtonTick.selected[1] = s.showButton and true or false
+    end
+    if self.moreFastReadLabel then
+        labelText(self.moreFastReadLabel, text("Settings_FastReading") .. fastReadLabel(s.fastReadingMult))
+    end
+    self:refreshSegmentGroups()
+    self:refreshStatusChips()
+end
+
+function SimpleAdminMenu:refreshStatusChips()
+    self._statusChips = self:buildStatusChips()
+    if self.statusEmptyLabel and self.statusEmptyLabel.setVisible then
+        self.statusEmptyLabel:setVisible(#self._statusChips == 0)
     end
 end
 
@@ -2026,9 +2153,19 @@ function SimpleAdminMenu:updateLabels()
     self:refreshItemPreview()
     local veh = SimpleAdminMenu.vehicles[self.vehicleIndex] or { "None", "" }
     local obj = SimpleAdminMenu.mapObjects[self.objectIndex] or { "None", "" }
-    labelText(self.statusLabel, self:buildStatusText())
-    labelText(self.vehicleLabel, text("Label_Vehicle") .. text(veh[1]) .. "  (" .. tostring(self.vehicleIndex) .. "/" .. tostring(#SimpleAdminMenu.vehicles) .. ")")
-    labelText(self.objectLabel, text("Label_Object") .. text(obj[1]) .. "  (" .. tostring(self.objectIndex) .. "/" .. tostring(#SimpleAdminMenu.mapObjects) .. ")")
+    self:refreshStatusChips()
+    if self.vehicleLabel then
+        labelText(self.vehicleLabel, text("Label_Vehicle") .. text(veh[1]))
+    end
+    if self.vehicleCombo and self.vehicleCombo.selected ~= self.vehicleIndex then
+        self.vehicleCombo.selected = self.vehicleIndex
+    end
+    if self.objectLabel then
+        labelText(self.objectLabel, text("Label_Object") .. text(obj[1]))
+    end
+    if self.objectCombo and self.objectCombo.selected ~= self.objectIndex then
+        self.objectCombo.selected = self.objectIndex
+    end
     labelText(self.carModeLabel, text("Label_AutoRepair") .. enabledText(SimpleAdminMenu.keepVehicleRepaired))
     local wpIndex = self:getSelectedWaypointIndex()
     local wps = getWaypoints()
@@ -2050,7 +2187,7 @@ function SimpleAdminMenu:update()
         if self.tabIndex == 1 then
             pcall(function()
                 self:refreshPlayerStats()
-                labelText(self.statusLabel, self:buildStatusText())
+                self:refreshStatusChips()
                 self:refreshToggleStyles()
             end)
         end
@@ -2064,25 +2201,42 @@ function SimpleAdminMenu:prerender()
     local tabH = 44
     local tabBottom = th + tabH
 
-    -- Left brass edge + tab bar wash.
-    self:drawRect(0, 0, 3, self.height, 0.85, COLOR.accentBorder.r, COLOR.accentBorder.g, COLOR.accentBorder.b)
+    -- Terminal frame: double brass rail left + top tab deck.
+    self:drawRect(0, 0, 2, self.height, 1, COLOR.panelBorderDim.r, COLOR.panelBorderDim.g, COLOR.panelBorderDim.b)
+    self:drawRect(2, 0, 2, self.height, 1, COLOR.accentBorder.r, COLOR.accentBorder.g, COLOR.accentBorder.b)
     self:drawRect(0, th, self.width, tabH, COLOR.tabBar.a, COLOR.tabBar.r, COLOR.tabBar.g, COLOR.tabBar.b)
     self:drawRect(0, tabBottom, self.width, 2, 0.95, COLOR.accentBorder.r, COLOR.accentBorder.g, COLOR.accentBorder.b)
+    self:drawRect(0, tabBottom + 2, self.width, 1, 0.65, COLOR.panelBorderDim.r, COLOR.panelBorderDim.g, COLOR.panelBorderDim.b)
 
     local active = self.tabButtons and self.tabButtons[self.tabIndex]
     if active then
         self:drawRect(active:getX(), tabBottom - 3, active:getWidth(), 3, 1, COLOR.header.r, COLOR.header.g, COLOR.header.b)
     end
 
-    -- Soft content cards (player tab status / tools).
-    if self.tabIndex == 1 then
-        local function drawCard(card)
-            if not card then return end
-            self:drawRect(card.x, card.y, card.w, card.h, COLOR.card.a, COLOR.card.r, COLOR.card.g, COLOR.card.b)
-            self:drawRectBorder(card.x, card.y, card.w, card.h, COLOR.cardBorder.a, COLOR.cardBorder.r, COLOR.cardBorder.g, COLOR.cardBorder.b)
-        end
-        drawCard(self.cardStatus)
-        drawCard(self.cardTools)
+    local function drawCard(card)
+        if not card then return end
+        self:drawRect(card.x, card.y, card.w, card.h, COLOR.card.a, COLOR.card.r, COLOR.card.g, COLOR.card.b)
+        self:drawRectBorder(card.x, card.y, card.w, card.h, COLOR.cardBorder.a, COLOR.cardBorder.r, COLOR.cardBorder.g, COLOR.cardBorder.b)
+        self:drawRect(card.x + 1, card.y + 1, card.w - 2, 1, 0.35, COLOR.panelBorderDim.r, COLOR.panelBorderDim.g, COLOR.panelBorderDim.b)
+    end
+
+    local cards = self.tabCards and self.tabCards[self.tabIndex]
+    if cards then
+        for _, card in ipairs(cards) do drawCard(card) end
+    end
+    if self.tabIndex == 1 and self.chipArea then
+        self:drawStatusChips(self.chipArea.x, self.chipArea.y, self.chipArea.w)
+    end
+    if self.tabIndex == 6 and self.dangerCard then
+        local c = self.dangerCard
+        self:drawRectBorder(c.x, c.y, c.w, c.h, 0.9, COLOR.dangerBorder.r, COLOR.dangerBorder.g, COLOR.dangerBorder.b)
+    end
+    if self.tabIndex == 6 and self.previewChipArea then
+        local samples = { text("Chip_AutoHeal"), text("Chip_Build") }
+        local saved = self._statusChips
+        self._statusChips = samples
+        self:drawStatusChips(self.previewChipArea.x, self.previewChipArea.y, self.previewChipArea.w)
+        self._statusChips = saved
     end
 end
 
@@ -2133,8 +2287,11 @@ function SimpleAdminMenu:createChildren()
     local statusTop = contentY
     self:track(page, self:addLabel(text("Section_PlayerStatus"), pad + cardPad, contentY + 8, true, COLOR.header))
     y = contentY + 32
-    self.statusLabel = self:track(page, self:addLabel("", pad + cardPad, y, false, COLOR.header))
-    y = y + 20
+    self:track(page, self:addLabel(text("Label_StatusChips"), pad + cardPad, y, false, COLOR.muted))
+    y = y + 18
+    self.chipArea = { x = pad + cardPad, y = y, w = self.width - pad * 2 - cardPad * 2 }
+    self.statusEmptyLabel = self:track(page, self:addLabel(text("Status_NoModes"), pad + cardPad, y + 2, false, COLOR.muted))
+    y = y + 32
     self.statHealth = self:track(page, self:addLabel("", pad + cardPad, y, false, COLOR.white))
     self.statInfect = self:track(page, self:addLabel("", x2, y, false, COLOR.white))
     y = y + 20
@@ -2143,25 +2300,23 @@ function SimpleAdminMenu:createChildren()
     y = y + 20
     self.statCoords = self:track(page, self:addLabel("", pad + cardPad, y, false, COLOR.header))
     y = y + 28
-    self.cardStatus = {
-        x = pad - 2,
-        y = statusTop,
-        w = self.width - pad * 2 + 4,
-        h = y - statusTop + 4,
-    }
+    self:registerTabCard(page, pad - 2, statusTop, self.width - pad * 2 + 4, y - statusTop + 4)
 
     local toolsTop = y + 8
     self:track(page, self:addLabel(text("Section_PlayerTools"), pad + cardPad, toolsTop + 8, true, COLOR.header))
     y = toolsTop + 32
-    self:track(page, self:addBtn(text("Button_HealPlayer"), x1, y, bw, bh, healPlayer, "accent"))
-    self:track(page, self:addBtn(text("Button_RefillNeeds"), x2, y, bw, bh, refillNeeds, "accent"))
+    self:track(page, self:addBtn(text("Button_HealPlayer"), x1, y, bw * 2 + colGap, bh, healPlayer, "accent"))
+    y = y + bh + gap
+    self:track(page, self:addBtn(text("Button_RefillNeeds"), x1, y, bw, bh, refillNeeds))
+    self:track(page, self:addBtn(text("Button_RepairItems"), x2, y, bw, bh, repairEquipped))
     y = y + bh + gap
     self.autoHealBtn = self:track(page, self:addBtn(text("Button_AutoHealOff"), x1, y, bw * 2 + colGap, bh, function()
         toggleAutoHeal()
         syncAutoHealButton(self.autoHealBtn)
         self:updateLabels()
-    end, "accent"))
+    end))
     syncAutoHealButton(self.autoHealBtn)
+    themeVanillaInput(self.carryBox)
     y = y + bh + gap
     self:track(page, self:addLabel(text("Label_CarryHint"), pad + cardPad, y, false, COLOR.muted))
     y = y + 18
@@ -2187,13 +2342,11 @@ function SimpleAdminMenu:createChildren()
         self:refreshPlayerStats()
     end))
     y = y + bh + gap
-    self:track(page, self:addBtn(text("Button_RepairItems"), x1, y, bw * 2 + colGap, bh, repairEquipped))
-    y = y + bh + gap
     self:track(page, self:addBtn(text("Button_KillNearby"), x1, y, bw, bh, function() killNearby(6) end, "danger"))
     self:track(page, self:addBtn(text("Button_KillWide"), x2, y, bw, bh, function() killNearby(20) end, "danger"))
     y = y + bh + gap
     self:track(page, self:addBtn(text("Button_KillCursor"), x1, y, bw, bh, killCursor, "danger"))
-    self:track(page, self:addBtn(text("Button_Teleport"), x2, y, bw, bh, teleportToCursor, "accent"))
+    self:track(page, self:addBtn(text("Button_Teleport"), x2, y, bw, bh, teleportToCursor))
     y = y + bh + gap
     self:track(page, self:addToggleBtn(text("Button_GodMode"), x1, y, bw, bh, "isGodMod", "setGodMod"))
     self:track(page, self:addToggleBtn(text("Button_Invisible"), x2, y, bw, bh, "isInvisible", "setInvisible"))
@@ -2201,23 +2354,20 @@ function SimpleAdminMenu:createChildren()
     self:track(page, self:addToggleBtn(text("Button_GhostMode"), x1, y, bw, bh, "isGhostMode", "setGhostMode"))
     self:track(page, self:addToggleBtn(text("Button_NoClip"), x2, y, bw, bh, "isNoClip", "setNoClip"))
     y = y + bh + 12
-    self.cardTools = {
-        x = pad - 2,
-        y = toolsTop,
-        w = self.width - pad * 2 + 4,
-        h = y - toolsTop,
-    }
+    self:registerTabCard(page, pad - 2, toolsTop, self.width - pad * 2 + 4, y - toolsTop)
 
     -- Items: full script catalog, same source as the vanilla admin item list.
     page = 2
+    local itemsCardTop = contentY
     self.itemCategory = self.itemCategory or "All"
-    self:track(page, self:addLabel(text("Section_ItemSpawner"), pad, contentY, true, COLOR.header))
+    self:track(page, self:addLabel(text("Section_ItemSpawner"), pad + cardPad, contentY + 6, true, COLOR.header))
     y = contentY + 26
     self:track(page, self:addLabel(text("Label_SearchHint"), pad, y, false, COLOR.muted))
     y = y + 20
-    self.searchBox = ISTextEntryBox:new("", pad, y, self.width - pad * 2, 28)
+    self.searchBox = ISTextEntryBox:new("", pad + 4, y, self.width - pad * 2 - 8, 28)
     self.searchBox:initialise()
     self.searchBox:instantiate()
+    themeVanillaInput(self.searchBox)
     self.searchBox.target = self
     self.searchBox.onTextChangeFunction = function(target)
         target:populateItemList(false)
@@ -2226,20 +2376,22 @@ function SimpleAdminMenu:createChildren()
     self:track(page, self.searchBox)
     y = y + 36
     local comboW = math.floor((self.width - pad * 2) * 0.46)
-    self.catCombo = ISComboBox:new(pad, y, comboW, 28, self, function(target, combo)
+    self.catCombo = ISComboBox:new(pad + 4, y, comboW, 28, self, function(target, combo)
         target.itemCategory = combo:getOptionData(combo.selected) or "All"
         target:populateItemList(false)
     end)
     self.catCombo:initialise()
     self.catCombo:instantiate()
+    themeVanillaInput(self.catCombo)
     self.catCombo:addOptionWithData(text("Category_All"), "All")
     self.catCombo:addOptionWithData(text("Category_Favorites"), "Favorites")
     self:addChild(self.catCombo)
     self:track(page, self.catCombo)
     local countW = 72
-    self.countBox = ISTextEntryBox:new("1", pad + comboW + 8, y, countW, 28)
+    self.countBox = ISTextEntryBox:new("1", pad + comboW + 12, y, countW, 28)
     self.countBox:initialise()
     self.countBox:instantiate()
+    themeVanillaInput(self.countBox)
     if self.countBox.setOnlyNumbers then self.countBox:setOnlyNumbers(true) end
     self:addChild(self.countBox)
     self:track(page, self.countBox)
@@ -2314,23 +2466,34 @@ function SimpleAdminMenu:createChildren()
     self.itemList:setOnMouseDownFunction(self, self.onItemListClick)
     self:addChild(self.itemList)
     self:track(page, self.itemList)
+    self:registerTabCard(page, pad - 2, itemsCardTop, self.width - pad * 2 + 4, y + listH - itemsCardTop + 8)
     self:fillItemCategoryCombo()
     self:populateItemList(false)
 
     -- Vehicles
     page = 3
-    self:track(page, self:addLabel(text("Section_VehicleTools"), pad, contentY, true, COLOR.header))
-    y = contentY + 28
-    self.vehicleLabel = self:track(page, self:addLabel("", pad, y, false, COLOR.white))
-    self.carModeLabel = self:track(page, self:addLabel("", pad, y + 22, false, COLOR.muted))
-    y = y + 52
-    self:track(page, self:addBtn(text("Button_PrevVehicle"), x1, y, bw, bh, function()
-        self.vehicleIndex = cycle(self.vehicleIndex, #SimpleAdminMenu.vehicles, -1)
-    end))
-    self:track(page, self:addBtn(text("Button_NextVehicle"), x2, y, bw, bh, function()
-        self.vehicleIndex = cycle(self.vehicleIndex, #SimpleAdminMenu.vehicles, 1)
-    end))
-    y = y + bh + gap
+    local vehCardTop = contentY
+    self:track(page, self:addLabel(text("Section_VehicleTools"), pad + cardPad, contentY + 6, true, COLOR.header))
+    y = contentY + 30
+    self:track(page, self:addLabel(text("Label_VehiclePick"), pad + cardPad, y, false, COLOR.muted))
+    y = y + 20
+    self.vehicleCombo = ISComboBox:new(pad + 4, y, self.width - pad * 2 - 8, bh, self, function(target, combo)
+        target.vehicleIndex = combo.selected or 1
+        target:updateLabels()
+    end)
+    self.vehicleCombo:initialise()
+    self.vehicleCombo:instantiate()
+    themeVanillaInput(self.vehicleCombo)
+    for _, e in ipairs(SimpleAdminMenu.vehicles) do
+        self.vehicleCombo:addOption(text(e[1]))
+    end
+    self.vehicleCombo.selected = self.vehicleIndex or 1
+    self:addChild(self.vehicleCombo)
+    self:track(page, self.vehicleCombo)
+    y = y + bh + 10
+    self.vehicleLabel = self:track(page, self:addLabel("", pad + cardPad, y, false, COLOR.header))
+    self.carModeLabel = self:track(page, self:addLabel("", pad + cardPad, y + 20, false, COLOR.muted))
+    y = y + 44
     self:track(page, self:addBtn(text("Button_SpawnVehicle"), x1, y, bw, bh, function()
         local e = SimpleAdminMenu.vehicles[self.vehicleIndex]
         local sq = nearSquare()
@@ -2345,7 +2508,7 @@ function SimpleAdminMenu:createChildren()
         if not v then error(text("Error_EnterVehicle")) end
         repairVehicle(v)
         say(text("Status_VehicleRepaired"))
-    end, "accent"))
+    end))
     y = y + bh + gap
     self.autoRepairBtn = self:track(page, self:addBtn(text("Button_AutoRepairOff"), x1, y, bw, bh, function()
         SimpleAdminMenu.keepVehicleRepaired = not SimpleAdminMenu.keepVehicleRepaired
@@ -2362,16 +2525,19 @@ function SimpleAdminMenu:createChildren()
     self:track(page, self:addBtn(text("Button_DeleteVehicle"), x2, y, bw, bh, deleteCurrentVehicle, "danger"))
     y = y + bh + gap
     self:track(page, self:addBtn(text("Button_PrepVehicle"), x1, y, bw * 2 + colGap, bh, prepVehicle, "accent"))
+    self:registerTabCard(page, pad - 2, vehCardTop, self.width - pad * 2 + 4, y + bh + gap - vehCardTop)
 
     -- World
     page = 4
-    self:track(page, self:addLabel(text("Section_Waypoints"), pad, contentY, true, COLOR.header))
+    local worldCardTop = contentY
+    self:track(page, self:addLabel(text("Section_Waypoints"), pad + cardPad, contentY + 6, true, COLOR.header))
     y = contentY + 26
     self:track(page, self:addLabel(text("Label_WaypointName"), pad, y, false, COLOR.muted))
     y = y + 20
     local nameW = math.floor(bw * 0.95)
-    self.waypointNameBox = ISTextEntryBox:new(text("Waypoint_DefaultName"), pad, y, nameW, 28)
+    self.waypointNameBox = ISTextEntryBox:new(text("Waypoint_DefaultName"), pad + 4, y, nameW, 28)
     self.waypointNameBox:initialise(); self.waypointNameBox:instantiate()
+    themeVanillaInput(self.waypointNameBox)
     self:addChild(self.waypointNameBox); self:track(page, self.waypointNameBox)
     local halfBtn = math.floor((bw - 8) / 2)
     self:track(page, self:addBtn(text("Button_SaveWaypoint"), x2, y, halfBtn, 28, function()
@@ -2399,17 +2565,19 @@ function SimpleAdminMenu:createChildren()
     y = y + 38
     self.waypointLabel = self:track(page, self:addLabel("", pad, y, false, COLOR.white))
     y = y + 20
-    self.waypointList = ISScrollingListBox:new(pad, y, self.width - pad * 2, 64)
+    local wpListH = 118
+    self.waypointList = ISScrollingListBox:new(pad + 2, y, self.width - pad * 2 - 4, wpListH)
     self.waypointList:initialise(); self.waypointList:instantiate()
-    self.waypointList.itemheight = 28
+    self.waypointList.itemheight = 36
     self.waypointList.selected = 0
     self.waypointList.font = UIFont.Medium
     self.waypointList.drawBorder = true
-    self.waypointList.backgroundColor = { r = 0.10, g = 0.11, b = 0.12, a = 0.95 }
-    self.waypointList.borderColor = { r = COLOR.accentBorder.r, g = COLOR.accentBorder.g, b = COLOR.accentBorder.b, a = 0.85 }
+    self.waypointList.backgroundColor = copyColor(COLOR.card, 0.96)
+    self.waypointList.borderColor = copyColor(COLOR.accentBorder, 0.88)
+    self.waypointList.doDrawItem = SimpleAdminMenu.drawWaypointListItem
     self.waypointList:setOnMouseDownFunction(self, self.onWaypointListClick)
     self:addChild(self.waypointList); self:track(page, self.waypointList)
-    y = y + 72
+    y = y + wpListH + 10
     self:track(page, self:addBtn(text("Button_TeleportWaypoint"), x1, y, bw, bh, function()
         local idx = self:getSelectedWaypointIndex()
         local list = getWaypoints()
@@ -2427,6 +2595,7 @@ function SimpleAdminMenu:createChildren()
     self.xyBox = ISTextEntryBox:new("10000,10000", x1, y, bw, bh)
     self.xyBox:initialise()
     self.xyBox:instantiate()
+    themeVanillaInput(self.xyBox)
     self:addChild(self.xyBox)
     self:track(page, self.xyBox)
     self:track(page, self:addBtn(text("Button_TeleportXY"), x2, y, bw, bh, function()
@@ -2447,16 +2616,27 @@ function SimpleAdminMenu:createChildren()
     self:track(page, self:addBtn(text("Button_ExtinguishFire"), x1, y, bw, bh, function() extinguishFire(10) end, "accent"))
     self:track(page, self:addBtn(text("Button_UnlockNearbyDoors"), x2, y, bw, bh, function() unlockNearbyDoors(8) end))
     y = y + bh + gap
-    self.objectLabel = self:track(page, self:addLabel("", pad, y, false, COLOR.muted))
+    self:track(page, self:addLabel(text("Section_ObjectEditor"), pad + cardPad, y, true, COLOR.header))
+    y = y + 26
+    self:track(page, self:addLabel(text("Label_ObjectPick"), pad + cardPad, y, false, COLOR.muted))
     y = y + 20
+    self.objectLabel = self:track(page, self:addLabel("", pad + cardPad, y + bh + 6, false, COLOR.muted))
+    self.objectCombo = ISComboBox:new(pad + 4, y, bw * 2 + colGap - 8, bh, self, function(target, combo)
+        target.objectIndex = combo.selected or 1
+        target:updateLabels()
+    end)
+    self.objectCombo:initialise()
+    self.objectCombo:instantiate()
+    themeVanillaInput(self.objectCombo)
+    for _, e in ipairs(SimpleAdminMenu.mapObjects) do
+        self.objectCombo:addOption(text(e[1]))
+    end
+    self.objectCombo.selected = self.objectIndex or 1
+    self:addChild(self.objectCombo)
+    self:track(page, self.objectCombo)
+    y = y + bh + 32
     local halfObj = math.floor((bw - 8) / 2)
-    self:track(page, self:addBtn(text("Button_PrevObject"), x1, y, halfObj, bh, function()
-        self.objectIndex = cycle(self.objectIndex, #SimpleAdminMenu.mapObjects, -1)
-    end))
-    self:track(page, self:addBtn(text("Button_NextObject"), x1 + halfObj + 8, y, halfObj, bh, function()
-        self.objectIndex = cycle(self.objectIndex, #SimpleAdminMenu.mapObjects, 1)
-    end))
-    self:track(page, self:addBtn(text("Button_PlaceObject"), x2, y, halfObj, bh, function()
+    self:track(page, self:addBtn(text("Button_PlaceObject"), x1, y, halfObj, bh, function()
         local e = SimpleAdminMenu.mapObjects[self.objectIndex]
         local sq = mouseSquare()
         if not e or not sq then error(text("Error_NoObjectSquare")) end
@@ -2465,7 +2645,7 @@ function SimpleAdminMenu:createChildren()
         if obj and obj.transmitCompleteItemToServer then obj:transmitCompleteItemToServer() end
         say(text("Status_ObjectPlaced") .. text(e[1]))
     end, "accent"))
-    self:track(page, self:addBtn(text("Button_RemoveObject"), x2 + halfObj + 8, y, halfObj, bh, function()
+    self:track(page, self:addBtn(text("Button_RemoveObject"), x1 + halfObj + 8, y, halfObj, bh, function()
         local sq = mouseSquare()
         if not sq then error(text("Error_NoSquare")) end
         local objs = sq:getObjects()
@@ -2473,11 +2653,13 @@ function SimpleAdminMenu:createChildren()
         sq:RemoveTileObject(objs:get(objs:size() - 1))
         say(text("Status_ObjectRemoved"))
     end, "danger"))
+    self:registerTabCard(page, pad - 2, worldCardTop, self.width - pad * 2 + 4, y + bh + gap - worldCardTop)
     self:populateWaypointList()
 
     -- More
     page = 5
-    self:track(page, self:addLabel(text("Section_SkillsRecipes"), pad, contentY, true, COLOR.header))
+    local moreCardTop = contentY
+    self:track(page, self:addLabel(text("Section_SkillsRecipes"), pad + cardPad, contentY + 6, true, COLOR.header))
     y = contentY + 28
     self:track(page, self:addBtn(text("Button_MaxSkills"), x1, y, bw, bh, maxAllSkills, "accent"))
     self:track(page, self:addBtn(text("Button_LearnRecipes"), x2, y, bw, bh, learnAllRecipes, "accent"))
@@ -2493,32 +2675,27 @@ function SimpleAdminMenu:createChildren()
     self:track(page, self:addToggleBtn(text("Button_MovablesCheat"), x1, y, bw, bh, "isMovablesCheat", "setMovablesCheat"))
     self:track(page, self:addToggleBtn(text("Button_InstantActions"), x2, y, bw, bh, "isTimedActionInstantCheat", "setTimedActionInstantCheat"))
     y = y + bh + gap + 4
-    self:track(page, self:addLabel(text("Section_FastReading"), pad, y, true, COLOR.header))
+    self:track(page, self:addLabel(text("Section_FastReading"), pad + cardPad, y, true, COLOR.header))
     y = y + 28
-    self.moreFastReadLabel = self:track(page, self:addLabel("", pad, y, false, COLOR.muted))
+    self.moreFastReadLabel = self:track(page, self:addLabel(text("Settings_FastReading"), pad + cardPad, y, false, COLOR.muted))
     y = y + 22
-    self:track(page, self:addBtn(text("Button_PrevFastRead"), x1, y, bw, bh, function()
+    local frSegOpts = {}
+    for _, m in ipairs(FAST_READ_MULTS) do
+        table.insert(frSegOpts, { label = fastReadLabel(m), value = m })
+    end
+    self:addSegmentRow(page, pad + 4, y, self.width - pad * 2 - 8, 30, frSegOpts, function(v)
+        return (tonumber(getSettings().fastReadingMult) or 1) == v
+    end, function(v)
         local s = getSettings()
-        local idx = fastReadIndex(s.fastReadingMult)
-        idx = cycle(idx, #FAST_READ_MULTS, -1)
-        s.fastReadingMult = FAST_READ_MULTS[idx]
+        s.fastReadingMult = v
         saveModData()
         applyFastReading()
-        say(text("Settings_FastReading") .. fastReadLabel(s.fastReadingMult))
-        labelText(self.moreFastReadLabel, text("Settings_FastReading") .. fastReadLabel(s.fastReadingMult))
-    end))
-    self:track(page, self:addBtn(text("Button_NextFastRead"), x2, y, bw, bh, function()
-        local s = getSettings()
-        local idx = fastReadIndex(s.fastReadingMult)
-        idx = cycle(idx, #FAST_READ_MULTS, 1)
-        s.fastReadingMult = FAST_READ_MULTS[idx]
-        saveModData()
-        applyFastReading()
-        say(text("Settings_FastReading") .. fastReadLabel(s.fastReadingMult))
-        labelText(self.moreFastReadLabel, text("Settings_FastReading") .. fastReadLabel(s.fastReadingMult))
-    end, "accent"))
-    labelText(self.moreFastReadLabel, text("Settings_FastReading") .. fastReadLabel(getSettings().fastReadingMult))
-    y = y + bh + gap + 4
+        say(text("Settings_FastReading") .. fastReadLabel(v))
+        if self.moreFastReadLabel then
+            labelText(self.moreFastReadLabel, text("Settings_FastReading") .. fastReadLabel(v))
+        end
+    end)
+    y = y + 38 + gap
     self:track(page, self:addLabel(text("Section_QuickCleanup"), pad, y, true, COLOR.header))
     y = y + 22
     self:track(page, self:addLabel(text("Label_MoreCleanupHint"), pad, y, false, COLOR.muted))
@@ -2528,94 +2705,68 @@ function SimpleAdminMenu:createChildren()
     self:track(page, self:addBtn(text("Button_UnlockNearbyDoors"), x2, y, bw, bh, function() unlockNearbyDoors(12) end))
     y = y + bh + gap
     self:track(page, self:addBtn(text("Button_ShowCoords"), x1, y, bw, bh, showCoords))
+    self:registerTabCard(page, pad - 2, moreCardTop, self.width - pad * 2 + 4, y + bh + gap - moreCardTop)
 
     -- Settings
     page = 6
-    self:track(page, self:addLabel(text("Section_Settings"), pad, contentY, true, COLOR.header))
-    y = contentY + 28
-    self:track(page, self:addLabel(text("Settings_Hint"), pad, y, false, COLOR.muted))
-    y = y + 28
-    self.setHotkeyLabel = self:track(page, self:addLabel("", pad, y, false, COLOR.white))
-    y = y + 24
-    self:track(page, self:addBtn(text("Button_PrevHotkey"), x1, y, bw, bh, function()
-        local s = getSettings()
-        local idx = hotkeyIndex(s.hotkey)
-        idx = cycle(idx, #HOTKEY_NAMES, -1)
-        s.hotkey = HOTKEY_NAMES[idx]
+    local settingsTop = contentY
+    local settingsLeftW = math.floor((self.width - pad * 2) * 0.56)
+    local previewX = pad + settingsLeftW + colGap
+    local previewW = self.width - previewX - pad
+    self:track(page, self:addLabel(text("Section_Settings"), pad + cardPad, contentY + 6, true, COLOR.header))
+    y = contentY + 30
+    self:track(page, self:addLabel(text("Settings_Hint"), pad + cardPad, y, false, COLOR.muted))
+    y = y + 26
+    self.setHotkeyLabel = self:track(page, self:addLabel(text("Settings_Hotkey"), pad + cardPad, y, false, COLOR.header))
+    y = y + 22
+    local hkOpts = {}
+    for _, h in ipairs(HOTKEY_NAMES) do table.insert(hkOpts, { label = h, value = h }) end
+    self:addSegmentRow(page, pad + 4, y, settingsLeftW - 8, 30, hkOpts, function(v)
+        return getSettings().hotkey == v
+    end, function(v)
+        getSettings().hotkey = v
         saveModData()
-        say(text("Settings_Hotkey") .. s.hotkey)
-    end))
-    self:track(page, self:addBtn(text("Button_NextHotkey"), x2, y, bw, bh, function()
-        local s = getSettings()
-        local idx = hotkeyIndex(s.hotkey)
-        idx = cycle(idx, #HOTKEY_NAMES, 1)
-        s.hotkey = HOTKEY_NAMES[idx]
-        saveModData()
-        say(text("Settings_Hotkey") .. s.hotkey)
-    end))
-    y = y + bh + gap
-    self.setButtonPosLabel = self:track(page, self:addLabel("", pad, y, false, COLOR.white))
-    y = y + 24
-    self:track(page, self:addBtn(text("Button_PrevButtonPos"), x1, y, bw, bh, function()
-        local s = getSettings()
-        local idx = buttonPosIndex(s.buttonPos)
-        idx = cycle(idx, #BUTTON_POS, -1)
-        s.buttonPos = BUTTON_POS[idx]
+        say(text("Settings_Hotkey") .. v)
+    end)
+    y = y + 38 + gap
+    self.setButtonPosLabel = self:track(page, self:addLabel(text("Settings_ButtonPos"), pad + cardPad, y, false, COLOR.header))
+    y = y + 22
+    local posOpts = {}
+    for _, p in ipairs(BUTTON_POS) do table.insert(posOpts, { label = text("Pos_" .. p), value = p }) end
+    self:addSegmentRow(page, pad + 4, y, settingsLeftW - 8, 30, posOpts, function(v)
+        return getSettings().buttonPos == v
+    end, function(v)
+        getSettings().buttonPos = v
         saveModData()
         SimpleAdminMenu.applyButtonLayout()
-        say(text("Settings_ButtonPos") .. text("Pos_" .. s.buttonPos))
-    end))
-    self:track(page, self:addBtn(text("Button_NextButtonPos"), x2, y, bw, bh, function()
-        local s = getSettings()
-        local idx = buttonPosIndex(s.buttonPos)
-        idx = cycle(idx, #BUTTON_POS, 1)
-        s.buttonPos = BUTTON_POS[idx]
+        say(text("Settings_ButtonPos") .. text("Pos_" .. v))
+    end)
+    y = y + 38 + gap
+    self.setScaleLabel = self:track(page, self:addLabel(text("Settings_UiScale"), pad + cardPad, y, false, COLOR.header))
+    y = y + 22
+    local scaleOpts = {}
+    for _, sc in ipairs(UI_SCALES) do table.insert(scaleOpts, { label = text("Scale_" .. sc), value = sc }) end
+    self:addSegmentRow(page, pad + 4, y, settingsLeftW - 8, 30, scaleOpts, function(v)
+        return getSettings().uiScale == v
+    end, function(v)
+        getSettings().uiScale = v
         saveModData()
-        SimpleAdminMenu.applyButtonLayout()
-        say(text("Settings_ButtonPos") .. text("Pos_" .. s.buttonPos))
-    end))
-    y = y + bh + gap
-    self.setScaleLabel = self:track(page, self:addLabel("", pad, y, false, COLOR.white))
-    y = y + 24
-    self:track(page, self:addBtn(text("Button_PrevScale"), x1, y, bw, bh, function()
+        say(text("Settings_UiScale") .. text("Scale_" .. v) .. text("Settings_ScaleHint"))
+    end)
+    y = y + 38 + gap
+    self.setFastReadLabel = self:track(page, self:addLabel(text("Settings_FastReading"), pad + cardPad, y, false, COLOR.header))
+    y = y + 22
+    self:addSegmentRow(page, pad + 4, y, settingsLeftW - 8, 30, frSegOpts, function(v)
+        return (tonumber(getSettings().fastReadingMult) or 1) == v
+    end, function(v)
         local s = getSettings()
-        local idx = uiScaleIndex(s.uiScale)
-        idx = cycle(idx, #UI_SCALES, -1)
-        s.uiScale = UI_SCALES[idx]
-        saveModData()
-        say(text("Settings_UiScale") .. text("Scale_" .. s.uiScale) .. text("Settings_ScaleHint"))
-    end))
-    self:track(page, self:addBtn(text("Button_NextScale"), x2, y, bw, bh, function()
-        local s = getSettings()
-        local idx = uiScaleIndex(s.uiScale)
-        idx = cycle(idx, #UI_SCALES, 1)
-        s.uiScale = UI_SCALES[idx]
-        saveModData()
-        say(text("Settings_UiScale") .. text("Scale_" .. s.uiScale) .. text("Settings_ScaleHint"))
-    end))
-    y = y + bh + gap
-    self.setFastReadLabel = self:track(page, self:addLabel("", pad, y, false, COLOR.white))
-    y = y + 24
-    self:track(page, self:addBtn(text("Button_PrevFastRead"), x1, y, bw, bh, function()
-        local s = getSettings()
-        local idx = fastReadIndex(s.fastReadingMult)
-        idx = cycle(idx, #FAST_READ_MULTS, -1)
-        s.fastReadingMult = FAST_READ_MULTS[idx]
+        s.fastReadingMult = v
         saveModData()
         applyFastReading()
-        say(text("Settings_FastReading") .. fastReadLabel(s.fastReadingMult))
-    end))
-    self:track(page, self:addBtn(text("Button_NextFastRead"), x2, y, bw, bh, function()
-        local s = getSettings()
-        local idx = fastReadIndex(s.fastReadingMult)
-        idx = cycle(idx, #FAST_READ_MULTS, 1)
-        s.fastReadingMult = FAST_READ_MULTS[idx]
-        saveModData()
-        applyFastReading()
-        say(text("Settings_FastReading") .. fastReadLabel(s.fastReadingMult))
-    end, "accent"))
-    y = y + bh + gap + 6
-    self.showButtonTick = ISTickBox:new(pad, y, 20, 20, "", nil, nil)
+        say(text("Settings_FastReading") .. fastReadLabel(v))
+    end)
+    y = y + 38 + gap
+    self.showButtonTick = ISTickBox:new(pad + 4, y, 20, 20, "", nil, nil)
     self.showButtonTick:initialise()
     self.showButtonTick:instantiate()
     self.showButtonTick:addOption(text("Settings_ShowButton"))
@@ -2623,23 +2774,45 @@ function SimpleAdminMenu:createChildren()
     self:addChild(self.showButtonTick)
     self:track(page, self.showButtonTick)
     y = y + 36
-    self:track(page, self:addBtn(text("Button_ApplyShowButton"), x1, y, bw, bh, function()
+    self:track(page, self:addBtn(text("Button_ApplyShowButton"), pad + 4, y, settingsLeftW - 8, bh, function()
         local s = getSettings()
         s.showButton = self.showButtonTick and self.showButtonTick.selected[1] and true or false
         saveModData()
         SimpleAdminMenu.applyButtonLayout()
         say(text("Settings_ShowButton") .. text("Separator") .. enabledText(s.showButton))
-    end, "accent"))
-    self:track(page, self:addBtn(text("Button_ClearFavorites"), x2, y, bw, bh, function()
+    end))
+    y = y + bh + gap + 4
+    local dangerY = y
+    self:track(page, self:addLabel(text("Settings_DangerTitle"), pad + cardPad, y + 6, true, COLOR.dangerBorder))
+    y = y + 28
+    self:track(page, self:addLabel(text("Settings_DangerHint"), pad + cardPad, y, false, COLOR.muted))
+    y = y + 36
+    self:track(page, self:addBtn(text("Button_ClearFavorites"), pad + 4, y, settingsLeftW - 8, bh, function()
         getModData().favorites = {}
         saveModData()
         self:populateItemList(false)
         say(text("Status_FavoritesCleared"))
     end, "danger"))
     y = y + bh + gap
-    self.setFavCountLabel = self:track(page, self:addLabel("", pad, y, false, COLOR.muted))
-    y = y + 28
-    self:track(page, self:addLabel(text("Settings_Tip"), pad, y, false, COLOR.muted))
+    self.setFavCountLabel = self:track(page, self:addLabel("", pad + cardPad, y, false, COLOR.muted))
+    self.dangerCard = { x = pad - 2, y = dangerY, w = settingsLeftW + 4, h = y + 24 - dangerY }
+    self:registerTabCard(page, pad - 2, settingsTop, settingsLeftW + 4, dangerY - settingsTop)
+    self:registerTabCard(page, previewX - 6, settingsTop, previewW + 10, self.height - settingsTop - 24)
+
+    local py = contentY + 8
+    self:track(page, self:addLabel(text("Section_ControlPreview"), previewX, py, true, COLOR.header))
+    py = py + 32
+    self:track(page, self:addBtn(text("Button_PreviewPrimary"), previewX, py, previewW, 34, function() end, "accent"))
+    py = py + 42
+    self:track(page, self:addBtn(text("Button_PreviewSecondary"), previewX, py, previewW, 34, function() end))
+    py = py + 42
+    local previewArmed = self:track(page, self:addBtn(text("Button_PreviewArmed"), previewX, py, previewW, 34, function() end))
+    styleButton(previewArmed, COLOR.on, COLOR.onBorder, COLOR.on)
+    py = py + 48
+    self:track(page, self:addLabel(text("Label_StatusChips"), previewX, py, false, COLOR.muted))
+    py = py + 8
+    self.previewChipArea = { x = previewX, y = py + 14, w = previewW }
+    self:track(page, self:addLabel(text("Settings_Tip"), pad + cardPad, y + 28, false, COLOR.muted))
 
     self:setTab(self.tabIndex or 1)
     self:refreshSettingsLabels()
@@ -2683,15 +2856,24 @@ end
 
 SimpleAdminMenuButton = ISButton:derive("SimpleAdminMenuButton")
 
+function SimpleAdminMenuButton:prerender()
+    local w, h = self.width, self.height
+    self:drawRect(0, 0, w, h, 0.96, COLOR.panelBg.r, COLOR.panelBg.g, COLOR.panelBg.b)
+    self:drawRectBorder(0, 0, w, h, 0.95, COLOR.accentBorder.r, COLOR.accentBorder.g, COLOR.accentBorder.b)
+    self:drawRect(2, 2, w - 4, 1, 0.4, COLOR.panelBorderDim.r, COLOR.panelBorderDim.g, COLOR.panelBorderDim.b)
+    self:drawRect(8, math.floor(h / 2) - 3, 6, 6, 1, COLOR.statusOk.r, COLOR.statusOk.g, COLOR.statusOk.b)
+    ISButton.prerender(self)
+end
+
 function SimpleAdminMenuButton:new(x, y, w, h)
-    local o = ISButton.new(self, x, y, w, h, text("Button_Admin"), nil, function()
+    local o = ISButton.new(self, x, y, w, h, "   " .. text("Button_Admin"), nil, function()
         SimpleAdminMenu.open()
     end)
     setmetatable(o, self)
     self.__index = self
-    o.backgroundColor = copyColor(COLOR.accent, 0.96)
+    o.backgroundColor = copyColor(COLOR.btn, 0.92)
     o.borderColor = copyColor(COLOR.accentBorder)
-    o.backgroundColorMouseOver = copyColor(COLOR.accentHover)
+    o.backgroundColorMouseOver = copyColor(COLOR.btnHover)
     return o
 end
 

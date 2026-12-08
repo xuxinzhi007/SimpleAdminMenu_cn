@@ -350,5 +350,14 @@
   "IGUI_SimpleAdminMenu_Log_ButtonCreated": "ADMIN button created",
   "IGUI_SimpleAdminMenu_Log_Hotkey": "Open hotkey fired",
   "IGUI_SimpleAdminMenu_Log_PlayerReady": "Player ready hook fired",
-  "IGUI_SimpleAdminMenu_Log_Loaded": "Build 42 mod v1.7.6 loaded."
+  "IGUI_SimpleAdminMenu_Log_Loaded": "Build 42 mod v1.7.6 loaded.",
+  "IGUI_SimpleAdminMenu_Label_StatusChips": "Status chips",
+  "IGUI_SimpleAdminMenu_Label_VehiclePick": "Vehicle model",
+  "IGUI_SimpleAdminMenu_Label_ObjectPick": "Map object",
+  "IGUI_SimpleAdminMenu_Section_ControlPreview": "Control preview",
+  "IGUI_SimpleAdminMenu_Button_PreviewPrimary": "Prep vehicle (primary)",
+  "IGUI_SimpleAdminMenu_Button_PreviewSecondary": "Repair (secondary)",
+  "IGUI_SimpleAdminMenu_Button_PreviewArmed": "Auto-maintain (armed)",
+  "IGUI_SimpleAdminMenu_Settings_DangerTitle": "Danger zone",
+  "IGUI_SimpleAdminMenu_Settings_DangerHint": "Clearing favorites cannot be undone."
 }
